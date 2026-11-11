@@ -1,0 +1,1007 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    tools:context=".Fragments.PunchFragment">
+
+    <LinearLayout
+        android:visibility="gone"
+        android:id="@+id/linearWithoutPunch"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <!-- Profile header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dashboard_header"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:layout_width="54dp"
+                    android:layout_height="54dp">
+
+                    <ImageView
+                        android:id="@+id/imgProfile"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:background="@drawable/bg_avatar"
+                        android:contentDescription="Profile photo"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_dashboard_person" />
+
+                    <View
+                        android:layout_width="13dp"
+                        android:layout_height="13dp"
+                        android:layout_gravity="bottom|end"
+                        android:background="@drawable/bg_online_dot" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/txtName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Suresh Kumar"
+                        android:textColor="#FFFFFF"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txtEmployee"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="ARRV-8429 • Site Engineer"
+                        android:textColor="#E1FFF4"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:id="@+id/btnNotifications"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_avatar"
+                    android:clickable="true"
+                    android:contentDescription="Notifications"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackgroundBorderless">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_dashboard_bell" />
+
+                    <View
+                        android:layout_width="7dp"
+                        android:layout_height="7dp"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="9dp"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/bg_notification_dot" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="12dp"
+                android:background="#25FFFFFF" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_dashboard_clock"
+                    app:tint="#D7FFF0" />
+
+                <TextView
+                    android:id="@+id/txtShift"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:text="Day Shift (09:00 - 18:00)"
+                    android:textColor="#E1FFF4"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/txtStation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_station"
+                    android:letterSpacing="0.05"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="5dp"
+                    android:text="SUBSTATION 4"
+                    android:textColor="#BBF4E0"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Dashboard content -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingBottom="28dp">
+
+                    <TextView
+                        android:id="@+id/txtShiftReady"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:background="@drawable/bg_shift_ready"
+                        android:paddingHorizontal="13dp"
+                        android:paddingVertical="5dp"
+                        android:text="👋 Shift Ready"
+                        android:textColor="#006B50"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txtGreeting"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Good morning"
+                        android:textColor="#202B3E"
+                        android:textSize="25sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="16dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_dashboard_location" />
+
+                        <TextView
+                            android:id="@+id/txtLocation"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:text="Kompally Substation 4, Sec-B"
+                            android:textColor="#687A96"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <TextClock
+                            android:id="@+id/txtHours"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:format12Hour="hh"
+                            android:format24Hour="HH"
+                            android:includeFontPadding="false"
+                            android:textColor="#202B3E"
+                            android:textSize="58sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="9dp"
+                            android:fontFamily="sans-serif-medium"
+                            android:includeFontPadding="false"
+                            android:text=":"
+                            android:textColor="#009D75"
+                            android:textSize="58sp" />
+
+                        <TextClock
+                            android:id="@+id/txtMinutes"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:format12Hour="mm"
+                            android:format24Hour="mm"
+                            android:includeFontPadding="false"
+                            android:textColor="#202B3E"
+                            android:textSize="58sp" />
+                    </LinearLayout>
+
+                    <TextClock
+                        android:id="@+id/txtDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:format12Hour="EEE, dd MMM yyyy"
+                        android:format24Hour="EEE, dd MMM yyyy"
+                        android:letterSpacing="0.04"
+                        android:textAllCaps="true"
+                        android:textColor="#687A96"
+                        android:textSize="13sp" />
+
+                    <!-- Circular punching button -->
+                    <FrameLayout
+                        android:layout_width="200dp"
+                        android:layout_height="200dp"
+                        android:layout_marginTop="20dp"
+                        android:background="@drawable/bg_punch_outer">
+
+                        <FrameLayout
+                            android:layout_width="180dp"
+                            android:layout_height="180dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_punch_middle">
+
+                            <LinearLayout
+                                android:id="@+id/btnPunch"
+                                android:layout_width="150dp"
+                                android:layout_height="150dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/bg_punch_button"
+                                android:clickable="true"
+                                android:contentDescription="Punch in"
+                                android:focusable="true"
+                                android:foreground="@drawable/ripple_punch"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <ImageView
+                                    android:layout_width="46dp"
+                                    android:layout_height="46dp"
+                                    android:background="@drawable/bg_fingerprint"
+                                    android:importantForAccessibility="no"
+                                    android:padding="9dp"
+                                    android:src="@drawable/ic_dashboard_fingerprint" />
+
+                                <TextView
+                                    android:id="@+id/txtPunchTitle"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="9dp"
+                                    android:text="PUNCH IN"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="19sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:letterSpacing="0.06"
+                                    android:text="TAP TO LOG"
+                                    android:textColor="#DFFFF3"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </FrameLayout>
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:background="@drawable/bg_duty_status"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="9dp">
+
+                        <View
+                            android:id="@+id/statusDot"
+                            android:layout_width="11dp"
+                            android:layout_height="11dp"
+                            android:background="@drawable/bg_status_dot" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="9dp"
+                            android:text="Status: "
+                            android:textColor="#586981"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/txtDutyStatus"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Not on duty"
+                            android:textColor="#202B3E"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:visibility="visible"
+        android:id="@+id/linearWithPunch"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/dashboardScroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#F6F8FB"
+            android:fillViewport="true"
+            android:clipToPadding="false"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="24dp">
+
+                <!-- HEADER -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="184dp"
+                    android:background="@drawable/bg_dashboard_header"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp"
+                    android:paddingTop="20dp"
+                    android:paddingEnd="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <!-- Replace with your logo -->
+                        <TextView
+                            android:id="@+id/imgLogo"
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:background="@drawable/app_logo"
+                            android:gravity="center"
+                            android:text="ARRV"
+                            android:textColor="#FFFFFF"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:letterSpacing="0.12"
+                                    android:text="ARRV TRACKER"
+                                    android:textColor="#DBEAFE"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="7dp"
+                                    android:background="@drawable/bg_dashboard_round"
+                                    android:backgroundTint="#387CC8"
+                                    android:paddingHorizontal="7dp"
+                                    android:paddingVertical="2dp"
+                                    android:text="● Pier 4"
+                                    android:textColor="#67E8C1"
+                                    android:textSize="9sp" />
+
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Employee Dashboard"
+                                android:textColor="#FFFFFF"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
+
+                        <FrameLayout
+                            android:id="@+id/btnNotifications2"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_dashboard_glass">
+
+                            <ImageView
+                                android:layout_width="23dp"
+                                android:layout_height="23dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="Notifications"
+                                android:src="@android:drawable/ic_popup_reminder"
+                                app:tint="#FFFFFF" />
+
+                            <TextView
+                                android:id="@+id/txtNotificationCount"
+                                android:layout_width="15dp"
+                                android:layout_height="15dp"
+                                android:layout_gravity="top|end"
+                                android:background="@drawable/bg_dashboard_round"
+                                android:backgroundTint="#F43F5E"
+                                android:gravity="center"
+                                android:text="0"
+                                android:textColor="#FFFFFF"
+                                android:textSize="9sp"
+                                android:textStyle="bold" />
+
+                        </FrameLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/txtDepartment"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Field Engineering Unit • Mumbai Line 3"
+                            android:textColor="#C7D9FF"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/txtShift2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_dashboard_glass"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="4dp"
+                            android:text="Shift: Day A"
+                            android:textColor="#D8E6FF"
+                            android:textSize="10sp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- EMPLOYEE CARD -->
+                <LinearLayout
+                    android:id="@+id/employeeCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="-36dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="@drawable/bg_dashboard_white"
+                    android:elevation="3dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <FrameLayout
+                        android:layout_width="58dp"
+                        android:layout_height="62dp">
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:id="@+id/imgEmpProfile"
+                            android:layout_width="58dp"
+                            android:layout_height="62dp"
+                            android:src="@drawable/ic_login_user"/>
+
+                        <View
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:layout_gravity="bottom|end"
+                            android:layout_marginBottom="8dp"
+                            android:background="@drawable/bg_dashboard_online" />
+
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txtEmployeeName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="*********"
+                            android:textColor="#172033"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/txtEmployeeId"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_dashboard_id"
+                                android:paddingHorizontal="6dp"
+                                android:paddingVertical="4dp"
+                                android:text="****"
+                                android:textColor="#2563EB"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/txtDesignation"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="7dp"
+                                android:layout_weight="1"
+                                android:text="Sr. Field Engineer"
+                                android:textColor="#718099"
+                                android:textSize="10sp" />
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/txtSite"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:text="Infra Electrical • Site Pier #4"
+                            android:textColor="#94A3B8"
+                            android:textSize="10sp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txtActive"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_dashboard_active"
+                            android:paddingHorizontal="9dp"
+                            android:paddingVertical="5dp"
+                            android:text="● Active"
+                            android:textColor="#059669"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/txtGps"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:text="GPS Verified"
+                            android:textColor="#A5B4C8"
+                            android:textSize="9sp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- PUNCH CARDS -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginTop="18dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/cardPunchIn"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_dashboard_punch_in"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                style="@style/DashboardPunchIcon"
+                                android:backgroundTint="#059669"
+                                android:contentDescription="Punch in"
+                                android:src="@android:drawable/ic_input_get" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="9dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    style="@style/DashboardPunchLabel"
+                                    android:text="PUNCH IN" />
+
+                                <TextView
+                                    style="@style/DashboardPunchSubtitle"
+                                    android:text="On Time" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/txtPunchInTime"
+                            style="@style/DashboardPunchTime"
+                            android:text="00:00 AM" />
+
+                        <TextView
+                            android:id="@+id/btnPunchIn"
+                            style="@style/DashboardPunchButton"
+                            android:backgroundTint="#CFF9E7"
+                            android:text="✓  Checked In"
+                            android:textColor="#047857" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cardPunchOut"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_dashboard_punch_out"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                style="@style/DashboardPunchIcon"
+                                android:backgroundTint="#E9164E"
+                                android:contentDescription="Punch out"
+                                android:src="@drawable/log_out" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="9dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    style="@style/DashboardPunchLabel"
+                                    android:text="PUNCH OUT" />
+
+                                <TextView
+                                    style="@style/DashboardPunchSubtitle"
+                                    android:text="Shift End" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/txtPunchOutTime"
+                            style="@style/DashboardPunchTime"
+                            android:text="00:00 PM" />
+
+                        <TextView
+                            android:id="@+id/btnPunchOut"
+                            style="@style/DashboardPunchButton"
+                            android:backgroundTint="#FFE0E7"
+                            android:text="Ready to Punch Out"
+                            android:textColor="#BE123C" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- QUICK SERVICES TITLE -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="18dp"
+                    android:layout_marginTop="30dp"
+                    android:layout_marginBottom="16dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="QUICK SERVICES"
+                        android:textColor="#718099"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ARRV Field Ops"
+                        android:textColor="#2563EB"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <!-- SERVICES ROW 1 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/btnAttendance"
+                        style="@style/DashboardServiceCard"
+                        android:layout_marginEnd="5dp"
+                        android:backgroundTint="#059669">
+
+                        <ImageView
+                            style="@style/DashboardServiceIcon"
+                            android:contentDescription="Attendance"
+                            android:src="@android:drawable/ic_menu_my_calendar"
+                            app:tint="#059669" />
+
+                        <TextView
+                            style="@style/DashboardServiceTitle"
+                            android:text="Attendance" />
+
+                        <TextView
+                            style="@style/DashboardServiceSubtitle"
+                            android:text="Logs &amp; History" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/btnLeaves"
+                        style="@style/DashboardServiceCard"
+                        android:layout_marginHorizontal="5dp"
+                        android:backgroundTint="#DF7D00">
+
+                        <ImageView
+                            style="@style/DashboardServiceIcon"
+                            android:contentDescription="Leaves"
+                            android:src="@android:drawable/ic_menu_recent_history"
+                            app:tint="#DF7D00" />
+
+                        <TextView
+                            style="@style/DashboardServiceTitle"
+                            android:text="Leaves" />
+
+                        <TextView
+                            style="@style/DashboardServiceSubtitle"
+                            android:text="Apply &amp; Track" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/btnMoneyReport"
+                        style="@style/DashboardServiceCard"
+                        android:layout_marginStart="5dp"
+                        android:backgroundTint="#0095DF">
+
+                        <ImageView
+                            style="@style/DashboardServiceIcon"
+                            android:contentDescription="Attendance"
+                            android:src="@drawable/reports"
+                            app:tint="#0095DF" />
+
+                        <TextView
+                            style="@style/DashboardServiceTitle"
+                            android:text="Monthly Rep." />
+
+                        <TextView
+                            style="@style/DashboardServiceSubtitle"
+                            android:text="Raise &amp; Fuel" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- SERVICES ROW 2 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginTop="12dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/btnDailyTasks"
+                        style="@style/DashboardServiceCard"
+                        android:layout_marginEnd="5dp"
+                        android:backgroundTint="#2563EB">
+
+                        <ImageView
+                            style="@style/DashboardServiceIcon"
+                            android:contentDescription="Daily tasks"
+                            android:src="@android:drawable/ic_menu_agenda"
+                            app:tint="#2563EB" />
+
+                        <TextView
+                            style="@style/DashboardServiceTitle"
+                            android:text="Daily Tasks" />
+
+                        <TextView
+                            style="@style/DashboardServiceSubtitle"
+                            android:text="Pier 4 Site Log" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/btnWorkLog"
+                        style="@style/DashboardServiceCard"
+                        android:layout_marginHorizontal="5dp"
+                        android:backgroundTint="#008CC5">
+
+                        <ImageView
+                            style="@style/DashboardServiceIcon"
+                            android:contentDescription="Profile"
+                            android:src="@android:drawable/ic_menu_myplaces"
+                            app:tint="#008CC5" />
+
+                        <TextView
+                            style="@style/DashboardServiceTitle"
+                            android:text="Work Logs" />
+
+                        <TextView
+                            style="@style/DashboardServiceSubtitle"
+                            android:text="Field Activity &amp; Task Records"
+                            android:singleLine="true"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/btnSettings"
+                        style="@style/DashboardServiceCard"
+                        android:layout_marginStart="5dp"
+                        android:backgroundTint="#5041EB">
+
+                        <ImageView
+                            style="@style/DashboardServiceIcon"
+                            android:contentDescription="Settings"
+                            android:src="@android:drawable/ic_menu_preferences"
+                            app:tint="#5041EB" />
+
+                        <TextView
+                            style="@style/DashboardServiceTitle"
+                            android:text="Settings" />
+
+                        <TextView
+                            style="@style/DashboardServiceSubtitle"
+                            android:text="Preferences" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- ANNOUNCEMENTS -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginTop="36dp"
+                    android:background="@drawable/bg_dashboard_white"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="35dp"
+                            android:layout_height="35dp"
+                            android:background="@drawable/bg_dashboard_round"
+                            android:backgroundTint="#FFF0DC"
+                            android:contentDescription="Announcements"
+                            android:padding="6dp"
+                            android:src="@android:drawable/ic_lock_silent_mode_off"
+                            app:tint="#F97316" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:text="Announcements"
+                            android:textColor="#172033"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnViewAnnouncements"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:paddingVertical="6dp"
+                            android:text="View All  ›"
+                            android:textColor="#2563EB"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recyclerViewAnnouncements"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+
+</LinearLayout>

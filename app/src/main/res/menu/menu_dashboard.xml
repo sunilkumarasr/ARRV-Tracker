@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_punch"
+        android:icon="@drawable/ic_dashboard_clock"
+        android:title="Punch" />
+
+    <item
+        android:id="@+id/nav_attendance"
+        android:icon="@drawable/ic_dashboard_calendar"
+        android:title="Attendance" />
+
+    <item
+        android:id="@+id/nav_Payment_Request"
+        android:icon="@drawable/ic_dashboard_history"
+        android:title="Payment Request" />
+
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/ic_dashboard_profile"
+        android:title="Profile" />
+
+</menu>

@@ -1,0 +1,532 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".Activitys.ContactAndSupportActivity">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_contact_gradient"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_contact_transparent"
+                android:contentDescription="Back"
+                android:padding="10dp"
+                android:src="@drawable/ic_contact_back"
+                app:tint="#FFFFFF" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_contact_transparent"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="6dp"
+                android:text="● DISPATCH ONLINE"
+                android:textColor="#BDEBD9"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Contact Us"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_contact_transparent"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp"
+                android:text="24/7"
+                android:textColor="#DFE8FF"
+                android:textSize="11sp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="5dp"
+            android:text="ARRV Infra &amp; Engineering site operations desk"
+            android:textColor="#C7D8FF"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/contactRoot"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F7F9FC"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Emergency -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="#FFF6F1"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#FFDCDD"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="14dp">
+
+                        <ImageView
+                            style="@style/ContactIcon"
+                            android:backgroundTint="#ED174C"
+                            android:src="@drawable/ic_contact_warning"
+                            app:tint="#FFFFFF" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="CRITICAL SITE INCIDENT?"
+                                    android:textColor="#782536"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    style="@style/ContactBadge"
+                                    android:backgroundTint="#FFD5DE"
+                                    android:text="PRIORITY"
+                                    android:textColor="#C8224A" />
+
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:text="Safety, machinery breakdown or grid halt line:"
+                                android:textColor="#D85673"
+                                android:textSize="12sp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnEmergency"
+                                style="@style/ContactSmallButton"
+                                android:layout_marginTop="8dp"
+                                android:text="Toll-Free: 1800-425-ARRV (2778)"
+                                android:textColor="#E91E50"
+                                app:backgroundTint="#FFFFFF"
+                                app:icon="@drawable/ic_contact_phone"
+                                app:iconTint="#E91E50"
+                                app:strokeColor="#FFD2DD"
+                                app:strokeWidth="1dp" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="12dp"
+                    android:letterSpacing="0.04"
+                    android:text="OFFICIAL SUPPORT CHANNELS"
+                    android:textColor="#95A5BD"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <!-- Phone -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/ContactCard">
+
+                    <LinearLayout
+                        style="@style/ContactCardContent">
+
+                        <ImageView
+                            style="@style/ContactIcon"
+                            android:src="@drawable/ic_contact_phone"
+                            app:tint="#3875FF" />
+
+                        <LinearLayout
+                            style="@style/ContactDetails">
+
+                            <LinearLayout
+                                style="@style/ContactTitleRow">
+
+                                <TextView
+                                    style="@style/ContactTitle"
+                                    android:text="Phone Support" />
+
+                                <TextView
+                                    style="@style/ContactBadge"
+                                    android:backgroundTint="#ECFDF5"
+                                    android:text="Active"
+                                    android:textColor="#10AD83" />
+
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/txtPhone"
+                                style="@style/ContactValue"
+                                android:text="+91 98765 43210" />
+
+                            <TextView
+                                style="@style/ContactSubtitle"
+                                android:text="Site Control: +91 (040) 2789 4400" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnCall"
+                                    style="@style/ContactSmallButton"
+                                    android:text="Call Now"
+                                    android:textColor="#FFFFFF"
+                                    app:backgroundTint="#2563EB"
+                                    app:icon="@drawable/ic_contact_phone"
+                                    app:iconTint="#FFFFFF" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnCopy"
+                                    style="@style/ContactSmallButton"
+                                    android:layout_marginStart="8dp"
+                                    android:text="Copy"
+                                    android:textColor="#536278"
+                                    app:backgroundTint="#F1F5F9" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Email -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/ContactCard"
+                    android:layout_marginTop="14dp">
+
+                    <LinearLayout
+                        style="@style/ContactCardContent">
+
+                        <ImageView
+                            style="@style/ContactIcon"
+                            android:backgroundTint="#EFF9FF"
+                            android:src="@drawable/ic_contact_email"
+                            app:tint="#079AD4" />
+
+                        <LinearLayout
+                            style="@style/ContactDetails">
+
+                            <LinearLayout
+                                style="@style/ContactTitleRow">
+
+                                <TextView
+                                    style="@style/ContactTitle"
+                                    android:text="Corporate &amp; Technical Email" />
+
+                                <TextView
+                                    style="@style/ContactBadge"
+                                    android:backgroundTint="#EFF9FF"
+                                    android:text="&lt; 2 hrs avg"
+                                    android:textColor="#168BC0" />
+
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/txtEmail"
+                                style="@style/ContactValue"
+                                android:text="support@arrvinfra.com" />
+
+                            <TextView
+                                style="@style/ContactSubtitle"
+                                android:text="HR Inquiries: hr@arrvinfra.com" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnEmail"
+                                style="@style/ContactSmallButton"
+                                android:layout_marginTop="8dp"
+                                android:text="Write Email"
+                                android:textColor="#118CC2"
+                                app:backgroundTint="#F0F9FF"
+                                app:icon="@drawable/ic_contact_send"
+                                app:iconTint="#118CC2"
+                                app:strokeColor="#B8E6FF"
+                                app:strokeWidth="1dp" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Address -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/ContactCard"
+                    android:layout_marginTop="14dp">
+
+                    <LinearLayout
+                        style="@style/ContactCardContent">
+
+                        <ImageView
+                            style="@style/ContactIcon"
+                            android:backgroundTint="#ECFDF5"
+                            android:src="@drawable/ic_contact_location"
+                            app:tint="#0AA77E" />
+
+                        <LinearLayout
+                            style="@style/ContactDetails">
+
+                            <LinearLayout
+                                style="@style/ContactTitleRow">
+
+                                <TextView
+                                    style="@style/ContactTitle"
+                                    android:text="Corporate HQ &amp; Hub" />
+
+                                <TextView
+                                    style="@style/ContactBadge"
+                                    android:text="Telangana"
+                                    android:textColor="#7E8DA4" />
+
+                            </LinearLayout>
+
+                            <TextView
+                                style="@style/ContactValue"
+                                android:text="Royal IT Park, Tower B, 4th Floor"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                style="@style/ContactSubtitle"
+                                android:text="Hitec City, Madhapur, Hyderabad, Telangana 500081" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnMaps"
+                                style="@style/ContactSmallButton"
+                                android:layout_marginTop="8dp"
+                                android:text="Open in Maps"
+                                android:textColor="#079777"
+                                app:backgroundTint="#ECFDF5"
+                                app:icon="@drawable/ic_contact_location"
+                                app:iconTint="#079777"
+                                app:strokeColor="#A7F3D0"
+                                app:strokeWidth="1dp" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Message form -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/ContactCard"
+                    android:layout_marginTop="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:letterSpacing="0.03"
+                            android:text="INSTANT MESSAGE"
+                            android:textColor="#334155"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            style="@style/ContactSubtitle"
+                            android:text="Directly alerts your assigned zone coordinator" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="12dp"
+                            android:layout_marginBottom="14dp"
+                            android:background="#F0F3F7" />
+
+                        <TextView
+                            style="@style/ContactFormLabel"
+                            android:text="Issue Category" />
+
+                        <Spinner
+                            android:id="@+id/spinnerCategory"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:layout_marginTop="6dp"
+                            android:background="@drawable/bg_contact_input"
+                            android:paddingHorizontal="8dp"
+                            android:spinnerMode="dropdown" />
+
+                        <TextView
+                            style="@style/ContactFormLabel"
+                            android:layout_marginTop="16dp"
+                            android:text="Message" />
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/edtMessage"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="100dp"
+                            android:layout_marginTop="6dp"
+                            android:background="@drawable/bg_contact_input"
+                            android:gravity="top|start"
+                            android:hint="Describe your issue, site code (e.g. ARRV-HYD-04), or requirement..."
+                            android:inputType="textCapSentences|textMultiLine"
+                            android:padding="12dp"
+                            android:textColor="#334155"
+                            android:textColorHint="#A0AFC5"
+                            android:textSize="13sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnAttach"
+                                style="@style/ContactSmallButton"
+                                android:text="Attach Site Photo"
+                                android:textColor="#64748B"
+                                app:backgroundTint="#F7F9FC"
+                                app:strokeColor="#DAE3EF"
+                                app:strokeWidth="1dp" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="end"
+                                android:text="Max 10MB"
+                                android:textColor="#A0AFC5"
+                                android:textSize="11sp" />
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/txtAttachment"
+                            style="@style/ContactSubtitle"
+                            android:layout_marginTop="6dp"
+                            android:visibility="gone" />
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnSend"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            android:layout_marginTop="16dp"
+                            android:background="@drawable/bg_contact_send"
+                            android:backgroundTint="@null"
+                            android:drawableStart="@drawable/ic_contact_send"
+                            android:drawableTint="#FFFFFF"
+                            android:paddingHorizontal="24dp"
+                            android:text="Send Message"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="26dp"
+                    android:gravity="center"
+                    android:text="ARRV Field Ops Desk • Mon to Sun 24/7"
+                    android:textColor="#72839D"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="7dp"
+                    android:layout_marginBottom="24dp"
+                    android:gravity="center"
+                    android:text="Powered by Royal IT Park Infrastructure Systems • v1.0.4"
+                    android:textColor="#A2B0C5"
+                    android:textSize="10sp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>

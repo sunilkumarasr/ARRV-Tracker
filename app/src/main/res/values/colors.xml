@@ -1,5 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="colorPrimary">#2266F0</color>
+    <color name="colorPrimary_light">#2266F0</color>
+    <color name="darkcolorPrimary">#5040ED</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="red">#D32F2F</color>
+    <color name="hintcolor">#999999</color>
+    <color name="bg">#009688</color>
+
+    <color name="page_bg">#F8F7FF</color>
+    <color name="text_primary">#20243A</color>
+    <color name="text_secondary">#697087</color>
+    <color name="blue">#0645C8</color>
+    <color name="orange_dark">#9A5700</color>
+    <color name="green">#15966D</color>
+
+    <color name="notification_unread_bg">#EFF6FF</color>
+    <color name="notification_read_bg">#FFFFFF</color>
+    <color name="notification_unread_text">#1D4ED8</color>
+    <color name="notification_read_text">#202124</color>
+
 </resources>

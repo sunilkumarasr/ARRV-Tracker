@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7F9FC"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    tools:context=".Activitys.Service.LeavesActivity">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <!-- HEADER -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_leave_purple"
+                android:orientation="vertical"
+                android:padding="22dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btnBack"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_leave_glass"
+                        android:gravity="center"
+                        android:text="‹"
+                        android:textColor="#FFFFFF"
+                        android:textSize="30sp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_leave_glass"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp"
+                            android:text="● ARRV INFRA"
+                            android:textColor="#E9D5FF"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:text="Leave"
+                    android:textColor="#FFFFFF"
+                    android:textSize="25sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Quota Balance &amp; Applications Log"
+                    android:textColor="#D8C3FF"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+            <!-- QUOTA CARDS -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="18dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    style="@style/LeaveQuotaCard"
+                    android:layout_marginEnd="6dp">
+
+                    <View
+                        style="@style/LeaveQuotaLine"
+                        android:background="#3B82F6" />
+
+                    <TextView
+                        android:id="@+id/txtCasualCount"
+                        style="@style/LeaveQuotaNumber"
+                        android:text="0" />
+
+                    <TextView
+                        style="@style/LeaveQuotaLabel"
+                        android:text="CASUAL" />
+
+                    <TextView
+                        android:id="@+id/txtCasualBalance"
+                        style="@style/LeaveQuotaBalance"
+                        android:backgroundTint="#EFF6FF"
+                        android:text="Left: 6 / 12"
+                        android:textColor="#3B82F6" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/LeaveQuotaCard"
+                    android:layout_marginHorizontal="6dp">
+
+                    <View
+                        style="@style/LeaveQuotaLine"
+                        android:background="#F59E0B" />
+
+                    <TextView
+                        android:id="@+id/txtSickCount"
+                        style="@style/LeaveQuotaNumber"
+                        android:text="0" />
+
+                    <TextView
+                        style="@style/LeaveQuotaLabel"
+                        android:text="SICK" />
+
+                    <TextView
+                        android:id="@+id/txtSickBalance"
+                        style="@style/LeaveQuotaBalance"
+                        android:backgroundTint="#FFFBEB"
+                        android:text="Left: 4 / 8"
+                        android:textColor="#D97706" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/LeaveQuotaCard"
+                    android:layout_marginStart="6dp">
+
+                    <View
+                        style="@style/LeaveQuotaLine"
+                        android:background="#10B981" />
+
+                    <TextView
+                        android:id="@+id/txtHolidayCount"
+                        style="@style/LeaveQuotaNumber"
+                        android:text="0" />
+
+                    <TextView
+                        style="@style/LeaveQuotaLabel"
+                        android:text="HOLIDAYS" />
+
+                    <TextView
+                        style="@style/LeaveQuotaBalance"
+                        android:backgroundTint="#ECFDF5"
+                        android:text="Site / Comp"
+                        android:textColor="#059669" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- APPLY BUTTON -->
+            <TextView
+                android:id="@+id/btnApplyLeave"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="22dp"
+                android:background="@drawable/bg_leave_button"
+                android:clickable="true"
+                android:elevation="4dp"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground"
+                android:gravity="center"
+                android:text="+ Apply for Leave"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <!-- TITLE AND FILTERS -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Recent Requests"
+                    android:textColor="#263347"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_leave_round"
+                    android:backgroundTint="#E8EDF4"
+                    android:orientation="horizontal"
+                    android:padding="3dp">
+
+                    <TextView
+                        android:id="@+id/filterAll"
+                        style="@style/LeaveFilter"
+                        android:background="@drawable/bg_leave_round"
+                        android:text="All" />
+
+                    <TextView
+                        android:id="@+id/filterApproved"
+                        style="@style/LeaveFilter"
+                        android:text="Approved" />
+
+                    <TextView
+                        android:id="@+id/filterPending"
+                        style="@style/LeaveFilter"
+                        android:text="Pending" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvLeave"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never"
+                android:paddingBottom="4dp" />
+
+        </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

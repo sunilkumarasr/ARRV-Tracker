@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginBottom="5dp"
+    android:layout_marginTop="5dp"
+    android:layout_marginStart="8dp"
+    android:layout_marginEnd="8dp">
+
+    <LinearLayout
+        style="@style/DashboardAnnouncementCard">
+
+        <LinearLayout
+            style="@style/DashboardAnnouncementHeader">
+
+            <View
+                android:id="@+id/viewAnnouncements"
+                style="@style/DashboardAnnouncementDot"
+                android:backgroundTint="#10B981" />
+
+            <TextView
+                android:id="@+id/TitleAnnouncements"
+                style="@style/DashboardAnnouncementTitle"
+                android:text="Office Holiday" />
+
+            <TextView
+                android:id="@+id/DateAnnouncements"
+                style="@style/DashboardAnnouncementDate"
+                android:text="25 Sep 2026" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/bodyAnnouncements"
+            style="@style/DashboardAnnouncementBody"
+            android:text="Ganesh Chaturthi holiday scheduled on 27th September 2026 for field offices." />
+
+        <TextView
+            android:id="@+id/tvViewMore"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:text="View More"
+            android:textColor="#2196F3"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+</LinearLayout>
