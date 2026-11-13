@@ -1,13 +1,20 @@
 package com.arrv.arrvtracker.Fragments
 
+import android.Manifest
+import android.content.Context.LOCATION_SERVICE
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Color
+import android.location.LocationManager
 import android.os.Bundle
+import android.provider.Settings
 import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.arrv.arrvtracker.Activitys.AnnouncementsActivity
 import com.arrv.arrvtracker.Activitys.EditProfileActivity
@@ -25,6 +32,7 @@ import com.arrv.arrvtracker.Logins.LoginActivity
 import com.arrv.arrvtracker.Models.DashboardAnnouncement
 import com.arrv.arrvtracker.Models.DashboardResponse
 import com.arrv.arrvtracker.R
+import com.arrv.arrvtracker.Services.LocationTrackingService
 import com.arrv.arrvtracker.Services.RetrofitClient
 import com.arrv.arrvtracker.Utils.Preferences
 import com.arrv.arrvtracker.Utils.ViewController
@@ -238,6 +246,7 @@ class PunchFragment : Fragment() {
 
                             if (today?.punchIn?.done == true && today?.punchOut?.done == false ) {
                                 punchStatus = "true"
+                                startLocationTracking()
                             }
 
 
@@ -352,5 +361,95 @@ class PunchFragment : Fragment() {
             })
     }
 
+    private fun startLocationTracking() {
+
+        val finePermission =
+            ContextCompat.checkSelfPermission(
+                requireActivity(),
+                Manifest.permission.ACCESS_FINE_LOCATION
+            ) == PackageManager.PERMISSION_GRANTED
+
+        val coarsePermission =
+            ContextCompat.checkSelfPermission(
+                requireActivity(),
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            ) == PackageManager.PERMISSION_GRANTED
+
+        // High accuracy tracking requires precise location
+        if (!finePermission) {
+
+            Toast.makeText(
+                requireActivity(),
+                "Please allow precise location permission",
+                Toast.LENGTH_LONG
+            ).show()
+
+            return
+        }
+
+        val locationManager =
+            requireActivity().getSystemService(LOCATION_SERVICE) as LocationManager
+
+        if (!locationManager.isLocationEnabled) {
+
+            Toast.makeText(
+                requireActivity(),
+                "Please enable device location",
+                Toast.LENGTH_LONG
+            ).show()
+
+            startActivity(
+                Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
+            )
+
+            return
+        }
+
+        try {
+
+            val serviceIntent = Intent(
+                requireActivity(),
+                LocationTrackingService::class.java
+            )
+
+            ContextCompat.startForegroundService(
+                requireActivity(),
+                serviceIntent
+            )
+
+            Log.d(
+                "LocationService",
+                "Foreground location service requested"
+            )
+
+        } catch (e: SecurityException) {
+
+            Log.e(
+                "LocationService",
+                "Location security exception",
+                e
+            )
+
+            Toast.makeText(
+                requireActivity(),
+                "Location permission denied",
+                Toast.LENGTH_LONG
+            ).show()
+
+        } catch (e: Exception) {
+
+            Log.e(
+                "LocationService",
+                "Unable to start location service",
+                e
+            )
+
+            Toast.makeText(
+                requireActivity(),
+                "Service error: ${e.message}",
+                Toast.LENGTH_LONG
+            ).show()
+        }
+    }
 
 }

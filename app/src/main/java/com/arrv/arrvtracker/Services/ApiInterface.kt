@@ -170,6 +170,11 @@ interface ApiInterface {
         @Query("status") status: String
     ): Call<DailyTasksResponse>
 
+    @POST("v1/daily-tasks/{id}/submit")
+    fun submitDailyTask(
+        @Header("Authorization") token: String,
+        @Path("id") taskId: Int
+    ): Call<ResponseBody>
 
     @PUT("v1/daily-tasks/{id}/points/{pointId}")
     fun updateDailyTaskPoint(

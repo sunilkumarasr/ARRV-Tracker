@@ -1,4 +1,3 @@
-
 package com.arrv.arrvtracker.Adapters
 
 import android.graphics.Color
@@ -9,14 +8,18 @@ import android.widget.CheckBox
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.RecyclerView
 import com.arrv.arrvtracker.Models.DailyTask
 import com.arrv.arrvtracker.R
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class DailyTasksAdapter(
     private var items: List<DailyTask>,
-    private val onPointConfirm: (taskId: Int, pointId: Int) -> Unit
+    private val onPointConfirm: (
+        taskId: Int,
+        pointId: Int,
+        isDone: Boolean
+    ) -> Unit
 ) : RecyclerView.Adapter<DailyTasksAdapter.TaskViewHolder>() {
 
     inner class TaskViewHolder(view: View) :
@@ -50,7 +53,11 @@ class DailyTasksAdapter(
     ): TaskViewHolder {
 
         val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_daily_task, parent, false)
+            .inflate(
+                R.layout.item_daily_task,
+                parent,
+                false
+            )
 
         return TaskViewHolder(view)
     }
@@ -66,7 +73,7 @@ class DailyTasksAdapter(
         holder.status.text = task.statusLabel
         holder.date.text = task.dateLabel
 
-        // Progress calculation
+        // Progress
         holder.pointsProgress.text =
             "${task.donePoints} / ${task.totalPoints} completed"
 
@@ -76,29 +83,46 @@ class DailyTasksAdapter(
             0
         }
 
-        holder.progress.progress = percentage.coerceIn(0, 100)
+        holder.progress.progress =
+            percentage.coerceIn(0, 100)
 
-        // Status color
+        // Status colors
         when (task.status.lowercase()) {
 
             "assigned" -> {
-                holder.status.setTextColor(Color.parseColor("#B7791F"))
-                holder.status.setBackgroundColor(Color.parseColor("#FFF4D6"))
+                holder.status.setTextColor(
+                    Color.parseColor("#B7791F")
+                )
+                holder.status.setBackgroundColor(
+                    Color.parseColor("#FFF4D6")
+                )
             }
 
             "submitted" -> {
-                holder.status.setTextColor(Color.parseColor("#2563EB"))
-                holder.status.setBackgroundColor(Color.parseColor("#DBEAFE"))
+                holder.status.setTextColor(
+                    Color.parseColor("#2563EB")
+                )
+                holder.status.setBackgroundColor(
+                    Color.parseColor("#DBEAFE")
+                )
             }
 
             "approved" -> {
-                holder.status.setTextColor(Color.parseColor("#15803D"))
-                holder.status.setBackgroundColor(Color.parseColor("#DCFCE7"))
+                holder.status.setTextColor(
+                    Color.parseColor("#15803D")
+                )
+                holder.status.setBackgroundColor(
+                    Color.parseColor("#DCFCE7")
+                )
             }
 
             "rejected" -> {
-                holder.status.setTextColor(Color.parseColor("#DC2626"))
-                holder.status.setBackgroundColor(Color.parseColor("#FEE2E2"))
+                holder.status.setTextColor(
+                    Color.parseColor("#DC2626")
+                )
+                holder.status.setBackgroundColor(
+                    Color.parseColor("#FEE2E2")
+                )
             }
 
             else -> {
@@ -112,38 +136,64 @@ class DailyTasksAdapter(
 
         task.points.forEach { point ->
 
-            val checkBox = LayoutInflater.from(holder.itemView.context)
-                .inflate(
-                    R.layout.item_task_point,
-                    holder.layoutPoints,
-                    false
-                ) as CheckBox
+            val checkBox = LayoutInflater.from(
+                holder.itemView.context
+            ).inflate(
+                R.layout.item_task_point,
+                holder.layoutPoints,
+                false
+            ) as CheckBox
 
             checkBox.text = point.title
             checkBox.isChecked = point.isDone
-            checkBox.isEnabled = !point.isDone
-            checkBox.isClickable = !point.isDone
+
+            checkBox.isEnabled = true
+            checkBox.isClickable = true
+
+            // Prevent changes for tasks that are not assigned
+            val isAssigned = task.status.equals(
+                "assigned",
+                ignoreCase = true
+            )
+
+            checkBox.isEnabled = isAssigned
 
             checkBox.setOnClickListener {
 
-                // Keep unchecked until API confirms completion
-                checkBox.isChecked = false
+                val newStatus = checkBox.isChecked
 
-                AlertDialog.Builder(holder.itemView.context)
+                // Restore old value until API confirms
+                checkBox.isChecked = point.isDone
+
+                val dialog = MaterialAlertDialogBuilder(
+                    holder.itemView.context,
+                    R.style.TaskConfirmDialog
+                )
                     .setTitle("Confirm Completion")
                     .setMessage(
-                        "Are you sure you want to complete this point?"
+                        if (newStatus) {
+                            "Are you sure you want to complete this point?"
+                        } else {
+                            "Are you sure you want to mark this point as incomplete?"
+                        }
                     )
-                    .setPositiveButton("Yes") { dialog, _ ->
+                    .setCancelable(false)
+                    .setPositiveButton("Yes") { dialogInterface, _ ->
 
-                        onPointConfirm(task.id, point.id)
+                        onPointConfirm(
+                            task.id,
+                            point.id,
+                            newStatus
+                        )
 
-                        dialog.dismiss()
+                        dialogInterface.dismiss()
                     }
-                    .setNegativeButton("No") { dialog, _ ->
-                        dialog.dismiss()
+                    .setNegativeButton("No") { dialogInterface, _ ->
+                        dialogInterface.dismiss()
                     }
-                    .show()
+                    .create()
+
+                dialog.show()
             }
 
             holder.layoutPoints.addView(checkBox)
@@ -153,7 +203,9 @@ class DailyTasksAdapter(
         if (!task.adminNote.isNullOrBlank()) {
 
             holder.adminNote.visibility = View.VISIBLE
-            holder.adminNote.text = "Admin Note: ${task.adminNote}"
+
+            holder.adminNote.text =
+                "Admin Note: ${task.adminNote}"
 
         } else {
 

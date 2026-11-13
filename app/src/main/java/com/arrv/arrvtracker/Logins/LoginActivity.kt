@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
+import android.util.Log
 import android.view.inputmethod.EditorInfo
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -13,6 +14,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.arrv.arrvtracker.Models.SendOtpRequest
 import com.arrv.arrvtracker.Models.SendOtpResponse
+import com.arrv.arrvtracker.Services.LocationTrackingService
 import com.arrv.arrvtracker.Services.RetrofitClient
 import com.arrv.arrvtracker.Utils.Preferences
 import com.arrv.arrvtracker.Utils.ViewController
@@ -44,6 +46,7 @@ class LoginActivity : AppCompatActivity() {
 
         //clear db
         Preferences.deleteSharedPreferences(this@LoginActivity)
+        stopLocationTracking()
 
         binding.btnTogglePassword.setOnClickListener {
             passwordVisible = !passwordVisible
@@ -180,6 +183,22 @@ class LoginActivity : AppCompatActivity() {
 
         })
 
+    }
+
+    private fun stopLocationTracking() {
+        try {
+            val serviceIntent = Intent(
+                this,
+                LocationTrackingService::class.java
+            )
+
+            stopService(serviceIntent)
+
+            Log.d("LocationService", "Tracking service stop requested")
+
+        } catch (e: Exception) {
+            Log.e("LocationService", "Unable to stop service", e)
+        }
     }
 
 }

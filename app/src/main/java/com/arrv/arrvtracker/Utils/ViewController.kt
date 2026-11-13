@@ -75,4 +75,6 @@ object ViewController {
             return networkInfo.isConnected
         }
     }
+
+
 }
