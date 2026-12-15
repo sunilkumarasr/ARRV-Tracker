@@ -3,10 +3,9 @@ plugins {
     id("com.google.gms.google-services")
 }
 
-
 android {
     namespace = "com.arrv.arrvtracker"
-    compileSdk = 37 // Adjusted to a stable major SDK version for compatibility
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.arrv.arrvtracker"
@@ -14,9 +13,13 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+
+    //play store logins
+    //key0
+    //arrvtracker@2026
+    //arrvtracker.jks
 
     buildTypes {
         release {
@@ -37,6 +40,7 @@ android {
         viewBinding = true
         dataBinding = true
     }
+
 }
 kotlin {
     compilerOptions {
